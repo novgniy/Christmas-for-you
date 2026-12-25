@@ -41,12 +41,32 @@ h1{font-size:34px;text-shadow:3px 3px #dfc597}
 }
 .letter.show{display:block}
 .dialog{
- display:none;position:fixed;z-index:10;left:50%;top:50%;
- transform:translate(-50%,-50%);width:85%;max-width:360px;
- padding:28px;background:#fff4dc;border:4px solid #806044;
+ display:none;
+ position:fixed;
+ z-index:10;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:85%;
+ max-width:420px;
+ max-height:80vh;
+ overflow-y:auto;
+ box-sizing:border-box;
+ padding:24px;
+ background:#fff4dc;
+ border:4px solid #806044;
  box-shadow:8px 8px #8a674b;
 }
-.dialog.show{display:block}
+@media(max-width:600px){
+ .dialog{
+  width:88%;
+  max-height:75vh;
+  padding:18px;
+ }
+}
+.dialog.show{
+ display:block;
+}
 .dialog button{
  background:#e5c88f;border:2px solid #806044;
  padding:9px 20px;color:#62472f;cursor:pointer;
