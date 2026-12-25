@@ -405,6 +405,37 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   from { transform: scale(1); }
   to { transform: scale(1.35); }
 }
+
+/* 圣诞祝福文字 */
+.christmas-blessing {
+  display: none;
+  text-align: center;
+  margin: 25px auto;
+  padding: 20px 12px;
+  color: #806044;
+  font-family: "Noto Serif SC", serif;
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: 2px;
+  opacity: 0;
+}
+
+.christmas-blessing.show {
+  display: block;
+  animation: blessingFade 2s ease forwards;
+}
+
+@keyframes blessingFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -511,6 +542,11 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 </div>
 </div>
 
+<div class="christmas-blessing" id="christmasBlessing">
+  在这个冬天，最好的礼物，<br>
+  是有你在我身边。♡
+</div>
+
 <div class="progress" id="progress">已找到 0 / 3 份礼物</div>
 
 <section class="letter" id="letter">
@@ -607,6 +643,8 @@ function closeGift(){
 
 function openChristmasWish(){
   if(opened.size !== 3) return;
+
+  document.getElementById("christmasBlessing").classList.add("show");
 
   document.getElementById("letter").classList.add("show");
 
