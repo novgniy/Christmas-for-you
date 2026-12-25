@@ -56,6 +56,31 @@ h1{font-size:34px;text-shadow:3px 3px #dfc597}
   }
 }
 
+/* 圣诞夜空中的闪烁星星 */
+.scene.night-mode::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 12% 22%, #ffe9ad 1.5px, transparent 2px),
+    radial-gradient(circle at 32% 12%, #fff1c9 1px, transparent 2px),
+    radial-gradient(circle at 53% 28%, #ffe9ad 1.5px, transparent 2px),
+    radial-gradient(circle at 76% 15%, #fff1c9 1px, transparent 2px),
+    radial-gradient(circle at 90% 35%, #ffe9ad 1.5px, transparent 2px),
+    radial-gradient(circle at 43% 42%, #fff1c9 1px, transparent 2px);
+  animation: starsTwinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
 /* 小屋窗户发出暖光 */
 .scene.night-mode svg rect:nth-of-type(3) {
   filter: brightness(1.8)
