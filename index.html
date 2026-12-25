@@ -170,6 +170,50 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   background: #8b6245;
 }
 
+.tree-light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  opacity: 0;
+}
+
+.light-one {
+  top: 65px;
+  left: calc(50% - 9px);
+  background: #f5c96b;
+}
+
+.light-two {
+  top: 83px;
+  left: calc(50% + 8px);
+  background: #c65b54;
+}
+
+.light-three {
+  top: 105px;
+  left: calc(50% - 20px);
+  background: #f5c96b;
+}
+
+.light-four {
+  top: 108px;
+  left: calc(50% + 17px);
+  background: #c65b54;
+}
+
+.light-five {
+  top: 128px;
+  left: calc(50% - 12px);
+  background: #d9ad65;
+}
+
+.light-six {
+  top: 135px;
+  left: calc(50% + 5px);
+  background: #f5c96b;
+}
+
 #treeHint {
   margin-top: 12px;
   font-size: 12px;
@@ -184,6 +228,33 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   color: #f5c96b;
   animation: starGlow 1.2s infinite alternate;
   text-shadow: 0 0 12px #f5c96b;
+}
+
+.secret-tree.unlocked .tree-light {
+  opacity: 1;
+  animation: lightTwinkle 1.2s infinite alternate;
+}
+
+.light-two,
+.light-four {
+  animation-delay: 0.6s !important;
+}
+
+.light-three,
+.light-six {
+  animation-delay: 0.3s !important;
+}
+
+@keyframes lightTwinkle {
+  from {
+    opacity: 0.35;
+    filter: brightness(0.8);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.5);
+    box-shadow: 0 0 10px currentColor;
+  }
 }
 
 .secret-tree.unlocked .tree-top,
@@ -281,8 +352,16 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
     <span class="tree-top"></span>
     <span class="tree-middle"></span>
     <span class="tree-bottom"></span>
+    
+    <span class="tree-light light-one"></span>
+    <span class="tree-light light-two"></span>
+    <span class="tree-light light-three"></span>
+    <span class="tree-light light-four"></span>
+    <span class="tree-light light-five"></span>
+    <span class="tree-light light-six"></span>
+    
     <span class="tree-trunk"></span>
-  </button>
+   </button>
   <p id="treeHint">还有一份惊喜，等你发现 ♡</p >
 </div>
 
