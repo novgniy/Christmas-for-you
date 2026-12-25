@@ -537,6 +537,21 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
     sheepFrontPose 13s steps(1) infinite;
 }
 
+/* 小羊偶尔眨眼 */
+.sheep-wink {
+  opacity: 0;
+  animation: sheepWink 4s steps(1) infinite;
+}
+
+@keyframes sheepWink {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  92%, 96% {
+    opacity: 1;
+  }
+}
+
 @keyframes sheepRun {
   0% {
     left: 0;
@@ -951,9 +966,22 @@ window.addEventListener("load", () => {
         <!-- 眼睛 -->
         <rect x="19" y="18" width="3" height="3" fill="#49362e"/>
         <rect x="27" y="18" width="3" height="3" fill="#49362e"/>
-      
+
+        <!-- 眨眼时覆盖右眼 -->
+        <rect class="sheep-wink" x="26" y="17" width="5" height="5" fill="#b98769"/>
+        <rect class="sheep-wink" x="27" y="19" width="3" height="1" fill="#49362e"/>
+
+        <!-- 可爱的小腮红 -->
+        <rect x="16" y="23" width="4" height="2" fill="#e9a5a0"/>
+        <rect x="28" y="23" width="4" height="2" fill="#e9a5a0"/>
+       
         <!-- 鼻子 -->
         <rect x="22" y="23" width="4" height="3" fill="#49362e"/>
+
+        <!-- 微笑的小嘴 -->
+        <rect x="20" y="27" width="2" height="1" fill="#49362e"/>
+        <rect x="22" y="28" width="4" height="1" fill="#49362e"/>
+        <rect x="26" y="27" width="2" height="1" fill="#49362e"/>
       
         <!-- 圣诞围巾 -->
         <rect x="13" y="29" width="22" height="4" fill="#bd6256"/>
