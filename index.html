@@ -477,18 +477,61 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 }
 
 @keyframes sheepDirection {
-  0%, 50% {
+  0%, 100% {
     transform: scaleX(1);
   }
+}
 
-  50.01%, 100% {
-    transform: scaleX(-1);
+@keyframes sheepSidePose {
+  0%, 38.46% {
+    opacity: 1;
+  }
+  38.47%, 50% {
+    opacity: 0;
+  }
+  50.01%, 88.46% {
+    opacity: 1;
+  }
+  88.47%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sheepFrontPose {
+  0%, 38.46% {
+    opacity: 0;
+  }
+  38.47%, 50% {
+    opacity: 1;
+  }
+  50.01%, 88.46% {
+    opacity: 0;
+  }
+  88.47%, 100% {
+    opacity: 1;
   }
 }
 
 /* 小羊上下跳跃 */
 .sheep-facing svg {
+  position: absolute;
+  left: 0;
+  top: 0;
   animation: sheepBounce .35s ease-in-out infinite alternate;
+}
+
+.sheep-facing svg:first-child {
+  opacity: 1;
+  animation:
+    sheepBounce .35s ease-in-out infinite alternate,
+    sheepSidePose 13s steps(1) infinite;
+}
+
+.sheep-facing .sheep-front {
+  opacity: 0;
+  animation:
+    sheepBounce .35s ease-in-out infinite alternate,
+    sheepFrontPose 13s steps(1) infinite;
 }
 
 @keyframes sheepRun {
@@ -803,6 +846,38 @@ setInterval(()=>{
         <!-- 小尾巴 -->
         <rect x="3" y="17" width="5" height="6" fill="#fff8e9"/>
       
+      </svg>
+      <svg class="sheep-front" viewBox="0 0 48 44"
+        width="72" height="66" shape-rendering="crispEdges">
+
+        <!-- 羊毛身体 -->
+        <rect x="9" y="10" width="30" height="21" fill="#fff8e9"/>
+        <rect x="14" y="5" width="8" height="8" fill="#fff8e9"/>
+        <rect x="26" y="5" width="8" height="8" fill="#fff8e9"/>
+        <rect x="5" y="16" width="7" height="9" fill="#fff8e9"/>
+        <rect x="36" y="16" width="7" height="9" fill="#fff8e9"/>
+      
+        <!-- 正面脸 -->
+        <rect x="15" y="13" width="18" height="16" fill="#b98769"/>
+        <rect x="11" y="9" width="6" height="7" fill="#e9b6a9"/>
+        <rect x="31" y="9" width="6" height="7" fill="#e9b6a9"/>
+      
+        <!-- 眼睛 -->
+        <rect x="19" y="18" width="3" height="3" fill="#49362e"/>
+        <rect x="27" y="18" width="3" height="3" fill="#49362e"/>
+      
+        <!-- 鼻子 -->
+        <rect x="22" y="23" width="4" height="3" fill="#49362e"/>
+      
+        <!-- 圣诞围巾 -->
+        <rect x="13" y="29" width="22" height="4" fill="#bd6256"/>
+        <rect x="29" y="32" width="4" height="6" fill="#bd6256"/>
+      
+        <!-- 小短腿 -->
+        <rect x="13" y="33" width="5" height="6" fill="#fff8e9"/>
+        <rect x="30" y="33" width="5" height="6" fill="#fff8e9"/>
+        <rect x="12" y="39" width="7" height="2" fill="#8b6245"/>
+        <rect x="29" y="39" width="7" height="2" fill="#8b6245"/>
       </svg>
      </div>
     </div>
