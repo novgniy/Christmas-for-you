@@ -105,8 +105,12 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 @media(max-width:400px){h1{font-size:28px}.wrap{padding:28px 12px}}
 
 .secret-tree {
+  position: relative;
+  z-index: 2;
+  display: block;
+  clear: both;
   text-align: center;
-  margin: 35px auto 20px;
+  margin: 35px auto 30px;
   opacity: 0.55;
   transition: opacity 0.8s ease;
 }
@@ -269,6 +273,8 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 </svg>
 </button>
 </div>
+</div>
+
 <div class="secret-tree" id="secretTree">
   <button class="tree-button" onclick="openChristmasWish()" aria-label="圣诞惊喜">
     <span class="tree-star">★</span>
@@ -278,7 +284,6 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
     <span class="tree-trunk"></span>
   </button>
   <p id="treeHint">还有一份惊喜，等你发现 ♡</p >
-</div>
 </div>
 
 <div class="progress" id="progress">已找到 0 / 3 份礼物</div>
