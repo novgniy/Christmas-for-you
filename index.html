@@ -462,7 +462,19 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   bottom: 0;
   left: 0;
   width: 72px;
-  animation: sheepRun 8s linear infinite alternate;
+  animation:
+    sheepRun 8s linear infinite alternate,
+    sheepDirection 16s steps(1) infinite;
+}
+
+@keyframes sheepDirection {
+  0%, 50% {
+    transform: scaleX(1);
+  }
+
+  50.01%, 100% {
+    transform: scaleX(-1);
+  }
 }
 
 @keyframes sheepRun {
@@ -479,8 +491,7 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 /* 小羊蹦蹦跳跳 */
 .pixel-sheep svg {
   animation:
-    sheepBounce .35s ease-in-out infinite alternate,
-    sheepTurn 16s steps(1) infinite;
+    sheepBounce .35s ease-in-out infinite alternate;
 }
 
 @keyframes sheepTurn {
