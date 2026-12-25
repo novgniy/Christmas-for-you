@@ -457,22 +457,23 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   overflow: hidden;
 }
 
+/* 小羊移动位置 */
 .pixel-sheep {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 72px;
-  animation:
-    sheepRun 8s linear infinite alternate,
-    sheepDirection 16s steps(1) infinite;
+  height: 66px;
+  animation: sheepRun 8s linear infinite alternate;
 }
 
-/* 小羊转向 */
+/* 小羊转身 */
 .sheep-facing {
   width: 72px;
   height: 66px;
-  transform-origin: center;
+  transform: scaleX(1);
   animation: sheepDirection 16s steps(1) infinite;
+  transform-origin: center;
 }
 
 @keyframes sheepDirection {
@@ -498,16 +499,6 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   to {
     left: calc(100% - 72px);
     transform: translateY(-5px);
-  }
-}
-
-@keyframes sheepTurn {
-  0%, 50% {
-    scale: 1 1;
-  }
-
-  50.01%, 100% {
-    scale: -1 1;
   }
 }
 
