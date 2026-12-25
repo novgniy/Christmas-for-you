@@ -22,6 +22,46 @@ h1{font-size:34px;text-shadow:3px 3px #dfc597}
  border:4px solid #806044;box-shadow:6px 6px #b99a6e;
  position:relative;overflow:hidden;
 }
+
+/* 圣诞夜晚效果 */
+.scene.night-mode svg {
+  filter: brightness(0.76) saturate(0.85);
+  transition: filter 1.8s ease;
+}
+
+/* 圣诞夜的月亮 */
+.scene.night-mode::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 17%;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #ffe9ad;
+  box-shadow:
+    0 0 8px #ffe9ad,
+    0 0 18px rgba(255, 233, 173, 0.5);
+  pointer-events: none;
+  z-index: 1;
+  animation: moonGlow 2.5s infinite alternate;
+}
+
+@keyframes moonGlow {
+  from {
+    box-shadow: 0 0 8px #ffe9ad;
+  }
+  to {
+    box-shadow: 0 0 18px #ffe9ad, 0 0 28px rgba(255, 233, 173, 0.5);
+  }
+}
+
+/* 小屋窗户发出暖光 */
+.scene.night-mode svg rect:nth-of-type(3) {
+  filter: brightness(1.8)
+    drop-shadow(0 0 5px #ffd98a);
+}
+ 
 .scene svg{width:100%;display:block;shape-rendering:crispEdges}
 .gift{
  position:absolute;width:15%;border:0;background:none;
@@ -525,6 +565,7 @@ function closeGift(){
  document.getElementById("dialog").classList.remove("show");
 
  if(opened.size===3){
+  document.querySelector(".scene").classList.add("night-mode");
   document.getElementById("secretTree").classList.add("unlocked");
   document.getElementById("treeHint").textContent=
   "点击圣诞树，领取最后一份惊喜 ♡";
