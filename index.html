@@ -577,19 +577,22 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 
 .sheep-footprints {
   position: absolute;
-  inset: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 75px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .sheep-footprint {
   position: absolute;
   bottom: 2px;
-  width: 5px;
-  height: 3px;
-  background: #b99470;
+  width: 7px;
+  height: 4px;
+  background: #8b6245;
   border-radius: 50%;
-  opacity: 0;
+  opacity: .8;
   animation: footprintAppear 1.8s ease-out forwards;
 }
 
@@ -841,6 +844,10 @@ setInterval(()=>{
 const sheep = document.querySelector(".pixel-sheep");
 const track = document.querySelector(".runner-track");
 const footprints = document.querySelector(".sheep-footprints");
+
+console.log("小羊元素：", sheep);
+console.log("轨道元素：", track);
+console.log("脚印容器：", footprints);
 
 let lastFootprintTime = 0;
 let lastSheepX = null;
