@@ -345,17 +345,20 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 
 @keyframes sparkleFall {
   0% {
-    top: 0;
+    top: 15px;
     opacity: 0;
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0) scale(0.3) rotate(0deg);
   }
+
   20% {
     opacity: 1;
+    transform: translateY(0) scale(1.2) rotate(45deg);
   }
+
   100% {
     top: 140px;
     opacity: 0;
-    transform: translateY(10px) rotate(180deg);
+    transform: translateY(15px) scale(0.5) rotate(180deg);
   }
 }
 
