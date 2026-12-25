@@ -515,6 +515,28 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   }
 }
 
+/* 小羊停下来时好奇地歪头 */
+@keyframes sheepHeadTilt {
+  0%, 38.46% {
+    transform: rotate(0deg);
+  }
+  40%, 44% {
+    transform: rotate(-8deg);
+  }
+  47%, 50% {
+    transform: rotate(0deg);
+  }
+  50.01%, 88.46% {
+    transform: rotate(0deg);
+  }
+  90%, 94% {
+    transform: rotate(8deg);
+  }
+  97%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
 /* 小羊上下跳跃 */
 .sheep-facing svg {
   position: absolute;
@@ -532,9 +554,12 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 
 .sheep-facing .sheep-front {
   opacity: 0;
+  transform-box: view-box;
+  transform-origin: 24px 24px;
   animation:
     sheepBounce .35s ease-in-out infinite alternate,
-    sheepFrontPose 13s steps(1) infinite;
+    sheepFrontPose 13s steps(1) infinite,
+    sheepHeadTilt 13s ease-in-out infinite;
 }
 
 /* 小羊偶尔眨眼 */
@@ -571,8 +596,8 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 }
 
 @keyframes sheepBounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-6px); }
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
 }
 
 /* 小短腿交替跑动 */
