@@ -467,6 +467,14 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
     sheepDirection 16s steps(1) infinite;
 }
 
+/* 小羊转向 */
+.sheep-facing {
+  width: 72px;
+  height: 66px;
+  transform-origin: center;
+  animation: sheepDirection 16s steps(1) infinite;
+}
+
 @keyframes sheepDirection {
   0%, 50% {
     transform: scaleX(1);
@@ -475,6 +483,11 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   50.01%, 100% {
     transform: scaleX(-1);
   }
+}
+
+/* 小羊上下跳跃 */
+.sheep-facing svg {
+  animation: sheepBounce .35s ease-in-out infinite alternate;
 }
 
 @keyframes sheepRun {
@@ -486,12 +499,6 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
     left: calc(100% - 72px);
     transform: translateY(-5px);
   }
-}
-
-/* 小羊蹦蹦跳跳 */
-.pixel-sheep svg {
-  animation:
-    sheepBounce .35s ease-in-out infinite alternate;
 }
 
 @keyframes sheepTurn {
@@ -756,8 +763,9 @@ setInterval(()=>{
 <footer class="christmas-footer">
   <div class="runner-track">
     <div class="pixel-sheep" aria-label="奔跑的小羊">
-      <svg viewBox="0 0 48 44" width="72" height="66"
-           shape-rendering="crispEdges">
+      <div class="sheep-facing">
+        <svg viewBox="0 0 48 44" width="72" height="66"
+             shape-rendering="crispEdges">
 
         <!-- 羊毛 -->
         <rect x="13" y="5" width="22" height="5" fill="#fff8e9"/>
@@ -792,6 +800,7 @@ setInterval(()=>{
           <rect x="29" y="38" width="7" height="3" fill="#8b6245"/>
         </g>
       </svg>
+     </div>
     </div>
   </div>
 
