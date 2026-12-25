@@ -457,6 +457,84 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
   overflow: hidden;
 }
 
+.sheep-footprints {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 12px;
+  pointer-events: none;
+}
+
+.sheep-footprints span {
+  position: absolute;
+  bottom: 0;
+  color: #b99470;
+  font-size: 9px;
+  opacity: 0;
+  animation: footprintFade 13s linear infinite;
+}
+
+.sheep-footprints span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.sheep-footprints span:nth-child(2) {
+  animation-delay: .35s;
+}
+
+.sheep-footprints span:nth-child(3) {
+  animation-delay: .7s;
+}
+
+.sheep-footprints span:nth-child(4) {
+  animation-delay: 6.5s;
+}
+
+.sheep-footprints span:nth-child(5) {
+  animation-delay: 6.85s;
+}
+
+.sheep-footprints span:nth-child(6) {
+  animation-delay: 7.2s;
+}
+
+@keyframes footprintFade {
+  0%, 10% {
+    opacity: 0;
+  }
+  15%, 35% {
+    opacity: .7;
+  }
+  45%, 100% {
+    opacity: 0;
+  }
+}
+
+.sheep-footprints span:nth-child(1) {
+  left: 7%;
+}
+
+.sheep-footprints span:nth-child(2) {
+  left: 14%;
+}
+
+.sheep-footprints span:nth-child(3) {
+  left: 21%;
+}
+
+.sheep-footprints span:nth-child(4) {
+  left: 93%;
+}
+
+.sheep-footprints span:nth-child(5) {
+  left: 86%;
+}
+
+.sheep-footprints span:nth-child(6) {
+  left: 79%;
+}
+
 /* 小羊移动位置 */
 .pixel-sheep {
   position: absolute;
@@ -810,6 +888,15 @@ setInterval(()=>{
  
 <footer class="christmas-footer">
   <div class="runner-track">
+   <div class="sheep-footprints">
+      <span>▪</span>
+      <span>▪</span>
+      <span>▪</span>
+      <span>▪</span>
+      <span>▪</span>
+      <span>▪</span>
+    </div>
+   
     <div class="pixel-sheep" aria-label="奔跑的小羊">
       <div class="sheep-facing">
         <svg viewBox="0 0 48 44" width="72" height="66"
