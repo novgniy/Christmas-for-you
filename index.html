@@ -478,7 +478,19 @@ footer{font-size:10px;letter-spacing:2px;margin:40px}
 
 /* 小羊蹦蹦跳跳 */
 .pixel-sheep svg {
-  animation: sheepBounce .35s ease-in-out infinite alternate;
+  animation:
+    sheepBounce .35s ease-in-out infinite alternate,
+    sheepTurn 16s steps(1) infinite;
+}
+
+@keyframes sheepTurn {
+  0%, 50% {
+    scale: 1 1;
+  }
+
+  50.01%, 100% {
+    scale: -1 1;
+  }
 }
 
 @keyframes sheepBounce {
