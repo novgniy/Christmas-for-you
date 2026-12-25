@@ -841,48 +841,51 @@ setInterval(()=>{
 },350);
 
 // 小羊奔跑时留下脚印
-const sheep = document.querySelector(".pixel-sheep");
-const track = document.querySelector(".runner-track");
-const footprints = document.querySelector(".sheep-footprints");
+// 等待页面加载完成后生成小羊脚印
+window.addEventListener("load", () => {
+  const sheep = document.querySelector(".pixel-sheep");
+  const track = document.querySelector(".runner-track");
+  const footprints = document.querySelector(".sheep-footprints");
 
-console.log("小羊元素：", sheep);
-console.log("轨道元素：", track);
-console.log("脚印容器：", footprints);
+  console.log("小羊元素：", sheep);
+  console.log("轨道元素：", track);
+  console.log("脚印容器：", footprints);
 
-let lastFootprintTime = 0;
-let lastSheepX = null;
-
-function createSheepFootprint() {
   if (!sheep || !track || !footprints) return;
 
-  const sheepRect = sheep.getBoundingClientRect();
-  const trackRect = track.getBoundingClientRect();
+  let lastFootprintTime = 0;
+  let lastSheepX = null;
 
-  const currentX = sheepRect.left;
+  function createSheepFootprint() {
+    const sheepRect = sheep.getBoundingClientRect();
+    const trackRect = track.getBoundingClientRect();
 
-  if (lastSheepX !== null) {
-    const moving = Math.abs(currentX - lastSheepX) > 0.5;
+    const currentX = sheepRect.left;
     const now = performance.now();
 
-    if (moving && now - lastFootprintTime > 300) {
-      const print = document.createElement("span");
-      print.className = "sheep-footprint";
+    if (lastSheepX !== null) {
+      const moving = Math.abs(currentX - lastSheepX) > 0.5;
 
-      print.style.left =
-        (sheepRect.left - trackRect.left + 15) + "px";
+      if (moving && now - lastFootprintTime > 300) {
+        const print = document.createElement("span");
+        print.className = "sheep-footprint";
 
-      footprints.appendChild(print);
+        print.style.left =
+          (sheepRect.left - trackRect.left + 15) + "px";
 
-      lastFootprintTime = now;
+        footprints.appendChild(print);
 
-      setTimeout(() => print.remove(), 1800);
+        lastFootprintTime = now;
+
+        setTimeout(() => print.remove(), 1800);
+      }
     }
+
+    lastSheepX = currentX;
   }
 
-  lastSheepX = currentX;
-}
-
-setInterval(createSheepFootprint, 50);
+  setInterval(createSheepFootprint, 50);
+});
  
 </script>
  
